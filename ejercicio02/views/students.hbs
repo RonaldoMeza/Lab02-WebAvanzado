@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .high-grade {
+            background-color: #d4edda;
+            font-weight: bold;
+            color: #155724;
+        }
+
+        .normal-grade {
+            background-color: #fff;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #4CAF50;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>{{title}}</h1>
+    <p>Lista de estudiantes con sus calificaciones</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Nombre</th>
+                <th>Nota</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each students}}
+            <tr class="{{#if (gt grade 15)}}high-grade{{else}}normal-grade{{/if}}">
+                <td>{{add @index 1}}</td>
+                <td>{{name}}</td>
+                <td>
+                    <strong>{{grade}}</strong>
+                    {{#if (gt grade 15)}}
+                    🎉 ¡Excelente!
+                    {{/if}}
+                </td>
+            </tr>
+            {{/each}}
+        </tbody>
+    </table>
+
+    <a href="/">Volver al inicio</a>
+</body>
+
+</html>
